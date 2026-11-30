@@ -29,6 +29,8 @@ function setPhoto(id,src,alt){
 }
 
 let activeCategory=null;
+const projectCats=p=>(Array.isArray(p.category)?p.category:[p.category]).filter(Boolean);
+const inCategory=(p,name)=>projectCats(p).some(c=>slug(String(c))===slug(name));
 function renderCategories(){
  const grid=document.getElementById("category-grid");if(!grid)return;grid.innerHTML="";
  categories.forEach((c,i)=>{
@@ -62,7 +64,7 @@ function renderProjects(){
  const root=document.getElementById("project-area");root.innerHTML="";
  if(!activeCategory){const hint=document.createElement("p");hint.className="project-hint";hint.textContent="Clique em uma área para ver os projetos ✦";root.append(hint);return}
  const category=categories.find(c=>c.name===activeCategory);if(!category)return;
- const items=allProjects.filter(p=>p.category===category.name&&p.published);
+ const items=allProjects.filter(p=>p.published&&inCategory(p,category.name));
  const section=document.createElement("section");section.className="project-category";section.id=`categoria-${slug(category.name)}`;
  const head=document.createElement("div");head.className="project-category-head";
  const title=document.createElement("h3");title.textContent=category.name;head.append(title);
@@ -82,7 +84,7 @@ function projectCard(p,categoryName,group){
  const h=document.createElement("h4");h.textContent=p.title;
  const desc=document.createElement("p");desc.textContent=p.summary||"Conheça este projeto.";
  card.append(cover,h,desc);
- card.addEventListener("click",e=>{e.preventDefault();openProject(p,group)});
+ card.addEventListener("click",e=>{e.preventDefault();openProject(p,group,categoryName)});
  return card;
 }
 
@@ -95,11 +97,11 @@ function buildModal(){
  modal.addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeProject()});
  addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden&&!(lightbox&&!lightbox.hidden))closeProject()});
 }
-function openProject(p,group){
+function openProject(p,group,categoryName){
  if(!modal)buildModal();
  if(modal.hidden)lastFocus=document.activeElement;
  const c=modal.querySelector(".pm-content");c.innerHTML="";
- const eyebrow=document.createElement("p");eyebrow.className="eyebrow";eyebrow.textContent=(p.category||"").toUpperCase();
+ const eyebrow=document.createElement("p");eyebrow.className="eyebrow";eyebrow.textContent=projectCats(p).join(" • ").toUpperCase();
  const h=document.createElement("h3");h.id="pm-title";h.textContent=p.title;c.append(eyebrow,h);
  const zoomList=[p.cover,...(p.images||[])].filter((src,i,a)=>src&&a.indexOf(src)===i);
  if(p.cover){const img=document.createElement("img");img.className="pm-hero";img.src=p.cover;img.alt=p.title;c.append(zoomable(img,zoomList,p.title))}
@@ -109,9 +111,9 @@ function openProject(p,group){
  if(extra.length){const gal=document.createElement("div");gal.className="pm-gallery";extra.forEach(src=>{const img=document.createElement("img");img.src=src;img.alt=p.title;img.loading="lazy";gal.append(zoomable(img,zoomList,p.title))});c.append(gal)}
  const others=(group||[]).filter(x=>x.id!==p.id);
  if(others.length){
-  const t=document.createElement("h4");t.className="pm-more-title";t.textContent=`Mais em ${p.category}`;
+  const t=document.createElement("h4");t.className="pm-more-title";t.textContent=`Mais em ${categoryName||projectCats(p)[0]||"projetos"}`;
   const row=document.createElement("div");row.className="project-grid pm-more";
-  others.forEach(o=>row.append(projectCard(o,o.category,group)));
+  others.forEach(o=>row.append(projectCard(o,categoryName,group)));
   c.append(t,row);
  }
  modal.hidden=false;document.body.classList.add("modal-open");
