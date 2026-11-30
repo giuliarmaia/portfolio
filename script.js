@@ -28,30 +28,44 @@ function setPhoto(id,src,alt){
   const img=document.createElement("img");img.src=src;img.alt=alt;img.loading="lazy";slot.innerHTML="";slot.append(img);
 }
 
+let activeCategory=null;
 function renderCategories(){
  const grid=document.getElementById("category-grid");if(!grid)return;grid.innerHTML="";
  categories.forEach((c,i)=>{
   const card=document.createElement("a");card.className=`category-card ${i%3===0?"card-dark":"card-sand"}`;
   card.href=`#categoria-${slug(c.name)}`;card.dataset.category=c.name;
+  card.setAttribute("aria-controls","project-area");card.setAttribute("aria-expanded","false");
   if(c.cover){const img=document.createElement("img");img.className="category-cover";img.src=c.cover;img.alt="";card.append(img)}
   const num=document.createElement("span");num.className="number";num.textContent=c.number;
   const title=document.createElement("span");title.className="category-title";title.textContent=c.title;
   const arrow=document.createElement("span");arrow.className="card-arrow";arrow.textContent="↗";
-  card.append(num,title,arrow);card.addEventListener("click",e=>{e.preventDefault();const target=document.getElementById(`categoria-${slug(c.name)}`);if(target)target.scrollIntoView({behavior:"smooth"});else document.getElementById("project-area").scrollIntoView({behavior:"smooth"})});
+  card.append(num,title,arrow);
+  card.addEventListener("click",e=>{e.preventDefault();toggleCategory(c.name)});
   grid.append(card);
  });
 }
+function toggleCategory(name){
+ activeCategory=activeCategory===name?null:name;
+ document.querySelectorAll(".category-card").forEach(el=>{const on=el.dataset.category===activeCategory;el.classList.toggle("is-active",on);el.setAttribute("aria-expanded",String(on))});
+ renderProjects();
+ if(activeCategory)document.getElementById("project-area").scrollIntoView({behavior:"smooth",block:"start"});
+}
 function renderProjects(){
  const root=document.getElementById("project-area");root.innerHTML="";
- categories.forEach(category=>{
-  const items=allProjects.filter(p=>p.category===category.name&&p.published);
-  if(!items.length)return;
-  const section=document.createElement("section");section.className="project-category";section.id=`categoria-${slug(category.name)}`;
-  const title=document.createElement("h3");title.textContent=category.name;section.append(title);
-  const row=document.createElement("div");row.className="project-grid";
-  items.forEach(p=>row.append(projectCard(p,category.name,items)));
-  section.append(row);root.append(section);
- });
+ if(!activeCategory){const hint=document.createElement("p");hint.className="project-hint";hint.textContent="Clique em uma área para ver os projetos ✦";root.append(hint);return}
+ const category=categories.find(c=>c.name===activeCategory);if(!category)return;
+ const items=allProjects.filter(p=>p.category===category.name&&p.published);
+ const section=document.createElement("section");section.className="project-category";section.id=`categoria-${slug(category.name)}`;
+ const head=document.createElement("div");head.className="project-category-head";
+ const title=document.createElement("h3");title.textContent=category.name;head.append(title);
+ if(category.description){const d=document.createElement("p");d.textContent=category.description;head.append(d)}
+ const collapse=document.createElement("button");collapse.type="button";collapse.className="project-collapse";collapse.setAttribute("aria-controls","project-area");collapse.textContent="Recolher projetos ↑";
+ collapse.addEventListener("click",()=>{const card=document.querySelector(`.category-card[data-category="${CSS.escape(category.name)}"]`);toggleCategory(category.name);document.getElementById("trabalhos").scrollIntoView({behavior:"smooth",block:"start"});if(card)card.focus({preventScroll:true})});
+ head.append(collapse);
+ section.append(head);
+ if(items.length){const row=document.createElement("div");row.className="project-grid";items.forEach(p=>row.append(projectCard(p,category.name,items)));section.append(row)}
+ else{const empty=document.createElement("p");empty.className="project-hint";empty.textContent="Em breve, projetos por aqui.";section.append(empty)}
+ root.append(section);
 }
 function projectCard(p,categoryName,group){
  const card=document.createElement("a");card.className="project-card";card.href=`#projeto-${encodeURIComponent(p.id)}`;
