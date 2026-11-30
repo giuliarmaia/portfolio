@@ -2,7 +2,9 @@
   {
     "id": "projeto-exemplo-1",
     "title": "Nome do projeto",
-    "category": "Redes Sociais",
+    "category": [
+      "Redes Sociais"
+    ],
     "cover": "assets/uploads/redes-sociais.png",
     "summary": "Adicione uma breve apresentação deste projeto.",
     "context": "Adicione uma breve apresentação deste projeto.",
@@ -17,7 +19,9 @@
   {
     "id": "projeto-exemplo-2",
     "title": "Agência Echo",
-    "category": "Identidade de Marca",
+    "category": [
+      "Identidade de Marca"
+    ],
     "cover": "assets/uploads/Logo para startup de marketing e design de conteúdos (2).png",
     "summary": "Criação de uma agência publicitária fictícia, desenvolvida integralmente como projeto acadêmico.",
     "context": "Concepção de um negócio criativo, com proposta de valor e posicionamento definidos para o mercado publicitário.",
@@ -33,7 +37,9 @@
   {
     "id": "projeto-exemplo-3",
     "title": "Todo mês conta | Campanha Nubank Caixinhas",
-    "category": "Campanhas",
+    "category": [
+      "Campanhas"
+    ],
     "cover": "assets/uploads/Midia 4.png",
     "summary": "Planejamento de campanha publicitária para o Nubank, com foco no produto Caixinhas e no incentivo ao hábito de poupar.",
     "context": "Desenvolvimento de uma campanha voltada à organização financeira, conectando o produto aos hábitos e objetivos cotidianos do público.",
@@ -50,7 +56,9 @@
   {
     "id": "projeto-exemplo-4",
     "title": "Projeto audiovisual exemplo",
-    "category": "Audiovisual",
+    "category": [
+      "Audiovisual"
+    ],
     "cover": "assets/uploads/audiovisual.png",
     "summary": "Adicione uma breve apresentação deste projeto.",
     "context": "Adicione uma breve apresentação deste projeto.",
@@ -61,7 +69,10 @@
   },
   {
     "title": "O Elefante não se esquece | Campanha 360° Elefante",
-    "category": "Campanhas",
+    "category": [
+      "Campanhas",
+      "Identidade de Marca"
+    ],
     "cover": "assets/uploads/GCA - Mídia e artigos.png",
     "summary": "Projeto de comunicação 360° para a marca Elefante, integrando pesquisa, estratégia, reposicionamento visual e campanha publicitária.",
     "context": "Desenvolvimento de uma proposta estratégica e criativa para a marca, explorando oportunidades de mercado e fortalecendo sua comunicação com o público.",
