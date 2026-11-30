@@ -120,3 +120,26 @@ body.modal-open{overflow:hidden}
 @keyframes pmpop{from{opacity:0;transform:translateY(24px) scale(.97)}}
 @media(max-width:760px){.project-card{flex-basis:80%}.pmodal{padding:0;align-items:end}.pm-box{max-height:92vh;border-radius:14px 14px 0 0}}
 @media(prefers-reduced-motion:reduce){.pm-backdrop,.pm-box{animation:none}}
+
+/* ===== Capas das áreas + abrir projetos por área ===== */
+.category-card .category-cover{opacity:1}
+.category-card:hover .category-cover{opacity:1;transform:scale(1.045)}
+.category-card:has(.category-cover)::after{background:linear-gradient(180deg,#28181870 0%,#28181800 24%,#28181800 48%,#281818e0 100%)}
+.category-card:has(.category-cover){color:var(--offwhite)}
+.category-card:has(.category-cover) .category-title,.category-card:has(.category-cover) .number,.category-card:has(.category-cover) .card-arrow{text-shadow:0 2px 14px #281818a0}
+.category-card{cursor:pointer;outline:0 solid var(--offwhite);outline-offset:-6px;transition:transform .25s ease,filter .25s ease,outline-width .2s ease}
+.category-card.is-active{outline-width:4px}
+.card-arrow{transition:transform .3s ease}
+.category-card.is-active .card-arrow{transform:rotate(90deg)}
+.category-card:focus-visible{outline-width:4px}
+.project-area{scroll-margin-top:90px}
+.project-hint{margin:0;opacity:.75;font-size:1rem}
+.project-category{animation:rowin .45s cubic-bezier(.3,1.2,.5,1)}
+.project-category-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:20px}
+.project-category-head h3{margin:0!important}
+.project-category-head p{margin:0;opacity:.75}
+@keyframes rowin{from{opacity:0;transform:translateY(16px)}}
+@media(prefers-reduced-motion:reduce){.project-category{animation:none}}
+.project-collapse{margin-left:auto;align-self:center;border:1px solid currentColor;background:transparent;color:inherit;font:700 .75rem var(--sans);letter-spacing:.09em;text-transform:uppercase;padding:10px 16px;border-radius:999px;cursor:pointer;opacity:.85;transition:background .2s,color .2s,opacity .2s}
+.project-collapse:hover,.project-collapse:focus-visible{opacity:1;background:var(--offwhite);color:var(--chocolate);border-color:var(--offwhite)}
+@media(max-width:560px){.project-collapse{margin-left:0}}
