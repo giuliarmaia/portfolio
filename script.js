@@ -37,7 +37,7 @@ function renderCategories(){
   const card=document.createElement("a");card.className=`category-card ${i%3===0?"card-dark":"card-sand"}`;
   card.href=`#categoria-${slug(c.name)}`;card.dataset.category=c.name;
   card.setAttribute("aria-controls","project-area");card.setAttribute("aria-expanded","false");
-  const arrow=document.createElement("span");arrow.className="card-arrow";arrow.textContent="↗";arrow.setAttribute("aria-hidden","true");
+  const arrow=document.createElement("span");arrow.className="card-arrow";arrow.textContent="↗︎";arrow.setAttribute("aria-hidden","true");
   if(c.cover){
    card.classList.add("has-cover");
    const frame=document.createElement("div");frame.className="category-frame";
@@ -69,7 +69,7 @@ function renderProjects(){
  const head=document.createElement("div");head.className="project-category-head";
  const title=document.createElement("h3");title.textContent=category.name;head.append(title);
  if(category.description){const d=document.createElement("p");d.textContent=category.description;head.append(d)}
- const collapse=document.createElement("button");collapse.type="button";collapse.className="project-collapse";collapse.setAttribute("aria-controls","project-area");collapse.textContent="Recolher projetos ↑";
+ const collapse=document.createElement("button");collapse.type="button";collapse.className="project-collapse";collapse.setAttribute("aria-controls","project-area");collapse.textContent="Recolher projetos ↑︎";
  collapse.addEventListener("click",()=>{const card=document.querySelector(`.category-card[data-category="${CSS.escape(category.name)}"]`);toggleCategory(category.name);document.getElementById("trabalhos").scrollIntoView({behavior:"smooth",block:"start"});if(card)card.focus({preventScroll:true})});
  head.append(collapse);
  section.append(head);
@@ -181,7 +181,7 @@ function renderFolders(facts){
  const btns=list.map((f,i)=>{
   const b=document.createElement("button");b.type="button";b.className=`fold f${i+1}`;b.setAttribute("aria-pressed","false");b.setAttribute("aria-controls","fwin");
   const [c,tab]=FOLDER_COLORS[i%FOLDER_COLORS.length];b.style.setProperty("--c",c);b.style.setProperty("--t",tab);
-  const label=document.createElement("span");label.textContent=f.folder||slug(f.title).replace(/-/g,"_");
+  const label=document.createElement("span");(f.folder||slug(f.title).replace(/-/g,"_")).split("_").forEach((part,k,a)=>{label.append(part+(k<a.length-1?"_":""));if(k<a.length-1)label.append(document.createElement("wbr"))});
   b.innerHTML=FOLDER_SVG;b.append(label);stage.append(b);
   b.addEventListener("click",()=>{
    const on=b.getAttribute("aria-pressed")==="true";btns.forEach(x=>x.setAttribute("aria-pressed","false"));body.classList.add("swap");
