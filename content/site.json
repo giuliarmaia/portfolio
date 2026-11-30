@@ -5,5 +5,57 @@
   "intro": "Entre estratégia, criatividade e comunicação, transformo ideias em conteúdo e experiências.",
   "linkedin": "https://www.linkedin.com/in/giuliarimoli/",
   "email": "giuliarmaia@gmail.com",
-  "about": "Sou profissional de Marketing e Comunicação, com interesse em construir projetos que aproximam marcas e pessoas por meio de estratégia, criatividade e conteúdo."
+  "about": "Sou profissional de Marketing e Comunicação, com interesse em construir projetos que aproximam marcas e pessoas por meio de estratégia, criatividade e conteúdo.",
+  "photo1": "",
+  "photo2": "",
+  "facts": [
+    {
+      "folder": "publicitaria",
+      "emoji": "📣",
+      "title": "Publicitária em formação",
+      "text": "Reta final da graduação em Publicidade e Propaganda."
+    },
+    {
+      "folder": "hobby_favorito",
+      "emoji": "🎨",
+      "title": "Hobby favorito",
+      "text": "Escreva aqui o que você mais gosta de fazer no tempo livre."
+    },
+    {
+      "folder": "comida_favorita",
+      "emoji": "🍝",
+      "title": "Comida favorita",
+      "text": "Escreva aqui a sua comida favorita."
+    },
+    {
+      "folder": "na_playlist",
+      "emoji": "🎧",
+      "title": "Na playlist",
+      "text": "Escreva aqui o que mais toca nos seus fones."
+    },
+    {
+      "folder": "maratonando",
+      "emoji": "📺",
+      "title": "Maratonando",
+      "text": "Escreva aqui a série ou o filme do momento."
+    },
+    {
+      "folder": "proxima_viagem",
+      "emoji": "✈️",
+      "title": "Próxima viagem",
+      "text": "Escreva aqui um destino dos sonhos."
+    },
+    {
+      "folder": "cafe_ou_cha",
+      "emoji": "☕",
+      "title": "Café ou chá?",
+      "text": "Escreva aqui a sua bebida de estimação."
+    },
+    {
+      "folder": "curiosidade",
+      "emoji": "✨",
+      "title": "Curiosidade",
+      "text": "Escreva aqui algo que pouca gente sabe sobre você."
+    }
+  ]
 }
