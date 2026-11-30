@@ -41,8 +41,11 @@ content:
         label: Título
         type: string
       - name: category
-        label: Categoria
-        type: string
+        label: Categorias (marque uma ou mais)
+        type: select
+        options:
+          multiple: true
+          values: [Redes Sociais, Identidade de Marca, Campanhas, Audiovisual]
       - name: cover
         label: Imagem de capa
         type: image
