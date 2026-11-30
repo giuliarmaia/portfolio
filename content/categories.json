@@ -4,7 +4,7 @@
     "number": "01.",
     "title": "REDES SOCIAIS",
     "name": "Redes Sociais",
-    "cover": "",
+    "cover": "assets/uploads/redes-sociais.png",
     "description": "Conteúdo, planejamento e estratégia para marcas."
   },
   {
@@ -12,7 +12,7 @@
     "number": "02.",
     "title": "IDENTIDADE DE MARCA",
     "name": "Identidade de Marca",
-    "cover": "",
+    "cover": "assets/uploads/identidade-de-marca.png",
     "description": "Identidade visual, posicionamento e branding."
   },
   {
@@ -20,7 +20,7 @@
     "number": "03.",
     "title": "CAMPANHAS",
     "name": "Campanhas",
-    "cover": "",
+    "cover": "assets/uploads/campanhas.png",
     "description": "Conceitos criativos e comunicação integrada."
   },
   {
@@ -28,7 +28,7 @@
     "number": "04.",
     "title": "AUDIOVISUAL",
     "name": "Audiovisual",
-    "cover": "",
+    "cover": "assets/uploads/audiovisual.png",
     "description": "Narrativas, roteiros e produção audiovisual."
   }
 ]
