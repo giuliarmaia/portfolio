@@ -3,14 +3,14 @@
     "id": "projeto-exemplo-1",
     "title": "Nome do projeto",
     "category": "Redes Sociais",
-    "cover": "/assets/uploads/cover_image-1770312394.png",
+    "cover": "assets/uploads/cover_image-1770312394.png",
     "summary": "Adicione uma breve apresentação deste projeto.",
     "context": "Adicione uma breve apresentação deste projeto.",
     "role": "Adicione uma breve apresentação deste projeto.",
     "strategy": "Adicione uma breve apresentação deste projeto.",
     "results": "Adicione uma breve apresentação deste projeto.",
     "images": [
-      "/assets/uploads/cover_image-1770312394.png"
+      "assets/uploads/cover_image-1770312394.png"
     ],
     "published": true
   },
