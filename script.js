@@ -89,6 +89,12 @@ function projectCard(p,categoryName,group){
 }
 
 /* ===== Popup do projeto ===== */
+function driveEmbed(url){
+ if(!url)return null;const u=String(url).trim();
+ const m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/)||u.match(/drive\.google\.com\/(?:open|uc)\?(?:.*&)?id=([\w-]+)/);
+ return m?`https://drive.google.com/file/d/${m[1]}/preview`:null;
+}
+
 let modal,modalBox,lastFocus;
 function buildModal(){
  modal=document.createElement("div");modal.className="pmodal";modal.hidden=true;
@@ -107,6 +113,11 @@ function openProject(p,group,categoryName){
  if(p.cover){const img=document.createElement("img");img.className="pm-hero";img.src=p.cover;img.alt=p.title;c.append(zoomable(img,zoomList,p.title))}
  if(p.summary){const lead=document.createElement("p");lead.className="pm-lead";lead.textContent=p.summary;c.append(lead)}
  [["Sobre o projeto",p.context],["Minha participação",p.role],["Estratégia e execução",p.strategy],["Resultados",p.results]].forEach(([label,value])=>{if(value){const sub=document.createElement("h4");sub.textContent=label;const para=document.createElement("p");para.textContent=value;c.append(sub,para)}});
+ const vids=(p.videos||[]).map(v=>typeof v==="string"?{link:v}:v).filter(v=>v&&driveEmbed(v.link));
+ if(vids.length){const vw=document.createElement("div");vw.className="pm-videos";vids.forEach((v,i)=>{
+  const box=document.createElement("div");box.className="pm-video"+(String(v.format||"").toLowerCase().startsWith("vert")?" vertical":"");
+  const f=document.createElement("iframe");f.src=driveEmbed(v.link);f.title=`${p.title} (vídeo ${i+1})`;f.loading="lazy";f.allow="autoplay; fullscreen";f.allowFullscreen=true;
+  box.append(f);vw.append(box)});c.append(vw)}
  const extra=(p.images||[]).filter(src=>src&&src!==p.cover);
  if(extra.length){const gal=document.createElement("div");gal.className="pm-gallery";extra.forEach(src=>{const img=document.createElement("img");img.src=src;img.alt=p.title;img.loading="lazy";gal.append(zoomable(img,zoomList,p.title))});c.append(gal)}
  const others=(group||[]).filter(x=>x.id!==p.id);
