@@ -48,25 +48,55 @@ function renderProjects(){
   if(!items.length)return;
   const section=document.createElement("section");section.className="project-category";section.id=`categoria-${slug(category.name)}`;
   const title=document.createElement("h3");title.textContent=category.name;section.append(title);
-  const grid=document.createElement("div");grid.className="project-grid";
-  items.forEach(p=>{
-   const card=document.createElement("a");card.className="project-card";card.href=`#projeto-${encodeURIComponent(p.id)}`;
-   const cover=document.createElement("div");cover.className="project-cover";
-   if(p.cover){const img=document.createElement("img");img.src=p.cover;img.alt=p.title;cover.append(img)}else{cover.textContent=category.name}
-   const h=document.createElement("h4");h.textContent=p.title;const desc=document.createElement("p");desc.textContent=p.summary||"Conheça este projeto.";
-   card.append(cover,h,desc);card.addEventListener("click",e=>{e.preventDefault();showProject(p)});grid.append(card);
-  });
-  section.append(grid);root.append(section);
+  const row=document.createElement("div");row.className="project-grid";
+  items.forEach(p=>row.append(projectCard(p,category.name,items)));
+  section.append(row);root.append(section);
  });
 }
-function showProject(p){
- const root=document.getElementById("project-area");root.innerHTML="";
- const detail=document.createElement("article");detail.className="project-detail";
- const back=document.createElement("a");back.className="back-link";back.href="#trabalhos";back.textContent="← VOLTAR AOS PROJETOS";back.onclick=e=>{e.preventDefault();renderProjects();root.scrollIntoView({behavior:"smooth"})};detail.append(back);
- const h=document.createElement("h3");h.textContent=p.title;detail.append(h);
- [["Sobre o projeto",p.context],["Minha participação",p.role],["Estratégia e execução",p.strategy],["Resultados",p.results]].forEach(([label,value])=>{if(value){const sub=document.createElement("h4");sub.textContent=label;const para=document.createElement("p");para.textContent=value;detail.append(sub,para)}});
- (p.images||[]).forEach(src=>{const img=document.createElement("img");img.src=src;img.alt=p.title;img.className="project-detail-image";detail.append(img)});
- root.append(detail);root.scrollIntoView({behavior:"smooth"});
+function projectCard(p,categoryName,group){
+ const card=document.createElement("a");card.className="project-card";card.href=`#projeto-${encodeURIComponent(p.id)}`;
+ const cover=document.createElement("div");cover.className="project-cover";
+ if(p.cover){const img=document.createElement("img");img.src=p.cover;img.alt="";img.loading="lazy";cover.append(img)}else{cover.textContent=categoryName}
+ const h=document.createElement("h4");h.textContent=p.title;
+ const desc=document.createElement("p");desc.textContent=p.summary||"Conheça este projeto.";
+ card.append(cover,h,desc);
+ card.addEventListener("click",e=>{e.preventDefault();openProject(p,group)});
+ return card;
+}
+
+/* ===== Popup do projeto ===== */
+let modal,modalBox,lastFocus;
+function buildModal(){
+ modal=document.createElement("div");modal.className="pmodal";modal.hidden=true;
+ modal.innerHTML='<div class="pm-backdrop" data-close></div><article class="pm-box" role="dialog" aria-modal="true" aria-labelledby="pm-title"><button type="button" class="pm-close" aria-label="Fechar projeto" data-close>✕</button><div class="pm-content"></div></article>';
+ document.body.append(modal);modalBox=modal.querySelector(".pm-box");
+ modal.addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeProject()});
+ addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)closeProject()});
+}
+function openProject(p,group){
+ if(!modal)buildModal();
+ if(modal.hidden)lastFocus=document.activeElement;
+ const c=modal.querySelector(".pm-content");c.innerHTML="";
+ const eyebrow=document.createElement("p");eyebrow.className="eyebrow";eyebrow.textContent=(p.category||"").toUpperCase();
+ const h=document.createElement("h3");h.id="pm-title";h.textContent=p.title;c.append(eyebrow,h);
+ if(p.cover){const img=document.createElement("img");img.className="pm-hero";img.src=p.cover;img.alt=p.title;c.append(img)}
+ if(p.summary){const lead=document.createElement("p");lead.className="pm-lead";lead.textContent=p.summary;c.append(lead)}
+ [["Sobre o projeto",p.context],["Minha participação",p.role],["Estratégia e execução",p.strategy],["Resultados",p.results]].forEach(([label,value])=>{if(value){const sub=document.createElement("h4");sub.textContent=label;const para=document.createElement("p");para.textContent=value;c.append(sub,para)}});
+ const extra=(p.images||[]).filter(src=>src&&src!==p.cover);
+ if(extra.length){const gal=document.createElement("div");gal.className="pm-gallery";extra.forEach(src=>{const img=document.createElement("img");img.src=src;img.alt=p.title;img.loading="lazy";gal.append(img)});c.append(gal)}
+ const others=(group||[]).filter(x=>x.id!==p.id);
+ if(others.length){
+  const t=document.createElement("h4");t.className="pm-more-title";t.textContent=`Mais em ${p.category}`;
+  const row=document.createElement("div");row.className="project-grid pm-more";
+  others.forEach(o=>row.append(projectCard(o,o.category,group)));
+  c.append(t,row);
+ }
+ modal.hidden=false;document.body.classList.add("modal-open");
+ modalBox.scrollTop=0;modal.querySelector(".pm-close").focus();
+}
+function closeProject(){
+ modal.hidden=true;document.body.classList.remove("modal-open");
+ if(lastFocus&&lastFocus.focus)lastFocus.focus();
 }
 
 /* ===== Fora do CLT: pastinhas ===== */
