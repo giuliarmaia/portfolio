@@ -68,6 +68,19 @@ content:
         label: Imagens do projeto
         type: image
         list: true
+      - name: videos
+        label: Vídeos (link do Google Drive)
+        type: object
+        list: true
+        fields:
+          - name: link
+            label: Link do vídeo no Google Drive
+            type: string
+          - name: format
+            label: Formato
+            type: select
+            options:
+              values: [Horizontal, Vertical]
       - name: published
         label: Publicar projeto
         type: boolean
