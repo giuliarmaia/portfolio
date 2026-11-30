@@ -16,18 +16,16 @@
   },
   {
     "id": "projeto-exemplo-2",
-    "title": "Identidade de marca exemplo",
+    "title": "Agência Echo",
     "category": "Identidade de Marca",
-    "cover": "assets/uploads/identidade-de-marca.png",
-    "summary": "Adicione uma breve apresentação deste projeto.",
+    "cover": "assets/uploads/Logo para startup de marketing e design de conteúdos (2).png",
+    "summary": "Criação de marca de agência publicitária para fins educacionais",
     "context": "Adicione uma breve apresentação deste projeto.",
-    "role": "Adicione uma breve apresentação deste projeto.",
     "strategy": "Adicione uma breve apresentação deste projeto.",
     "results": "Adicione uma breve apresentação deste projeto.",
     "images": [
       "assets/uploads/Imagem do ChatGPT 30 de nov. de 2026, 12_40_05.png",
-      "assets/uploads/Logo para startup de marketing e design de conteúdos (1).png",
-      "assets/uploads/Logo para startup de marketing e design de conteúdos (2).png"
+      "assets/uploads/Logo para startup de marketing e design de conteúdos (1).png"
     ],
     "published": true
   },
