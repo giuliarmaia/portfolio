@@ -1,4 +1,3 @@
-
 media:
   input: assets/uploads
   output: /assets/uploads
@@ -99,3 +98,26 @@ content:
       - name: about
         label: Sobre mim
         type: text
+      - name: photo1
+        label: Foto 1 (Sobre)
+        type: image
+      - name: photo2
+        label: Foto 2 (Sobre)
+        type: image
+      - name: facts
+        label: Fora do CLT (pastinhas)
+        type: object
+        list: true
+        fields:
+          - name: folder
+            label: Nome da pasta (ex. comida_favorita)
+            type: string
+          - name: emoji
+            label: Emoji
+            type: string
+          - name: title
+            label: Título
+            type: string
+          - name: text
+            label: Texto
+            type: text
