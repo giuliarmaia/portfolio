@@ -58,5 +58,20 @@
     "strategy": "Adicione uma breve apresentação deste projeto.",
     "results": "Adicione uma breve apresentação deste projeto.",
     "published": true
+  },
+  {
+    "title": "O Elefante não se esquece | Campanha 360° Elefante",
+    "cover": "assets/uploads/GCA - Mídia e artigos.png",
+    "summary": "Projeto de comunicação 360° para a marca Elefante, integrando pesquisa, estratégia, reposicionamento visual e campanha publicitária.",
+    "context": "Desenvolvimento de uma proposta estratégica e criativa para a marca, explorando oportunidades de mercado e fortalecendo sua comunicação com o público.",
+    "role": "Participação no desenvolvimento do projeto, da pesquisa e planejamento à construção da identidade visual e das ações publicitárias, com foco na direção artística.",
+    "strategy": "Análise de mercado, pesquisa de público, desenvolvimento de nova identidade visual, definição de posicionamento e criação de campanha integrada em diferentes canais.",
+    "results": "Uma proposta de comunicação 360° que conecta pesquisa, branding e publicidade, construindo uma abordagem consistente para fortalecer a presença da marca.",
+    "images": [
+      "assets/uploads/projetos-1.png",
+      "assets/uploads/projetos (1)-1.png",
+      "assets/uploads/projetos (2)-1.png"
+    ],
+    "published": true
   }
 ]
