@@ -35,11 +35,19 @@ function renderCategories(){
   const card=document.createElement("a");card.className=`category-card ${i%3===0?"card-dark":"card-sand"}`;
   card.href=`#categoria-${slug(c.name)}`;card.dataset.category=c.name;
   card.setAttribute("aria-controls","project-area");card.setAttribute("aria-expanded","false");
-  if(c.cover){const img=document.createElement("img");img.className="category-cover";img.src=c.cover;img.alt="";card.append(img)}
-  const num=document.createElement("span");num.className="number";num.textContent=c.number;
-  const title=document.createElement("span");title.className="category-title";title.textContent=c.title;
-  const arrow=document.createElement("span");arrow.className="card-arrow";arrow.textContent="↗";
-  card.append(num,title,arrow);
+  const arrow=document.createElement("span");arrow.className="card-arrow";arrow.textContent="↗";arrow.setAttribute("aria-hidden","true");
+  if(c.cover){
+   card.classList.add("has-cover");
+   const frame=document.createElement("div");frame.className="category-frame";
+   const img=document.createElement("img");img.className="category-cover";img.src=c.cover;img.alt="";frame.append(img);
+   const foot=document.createElement("div");foot.className="category-foot";
+   const title=document.createElement("span");title.className="category-title";title.textContent=c.name||c.title;
+   foot.append(title,arrow);card.append(frame,foot);
+  }else{
+   const num=document.createElement("span");num.className="number";num.textContent=c.number;
+   const title=document.createElement("span");title.className="category-title";title.textContent=c.title;
+   card.append(num,title,arrow);
+  }
   card.addEventListener("click",e=>{e.preventDefault();toggleCategory(c.name)});
   grid.append(card);
  });
