@@ -1,0 +1,101 @@
+
+media:
+  input: assets/uploads
+  output: /assets/uploads
+
+content:
+  - name: categories
+    label: Categorias
+    type: file
+    path: content/categories.json
+    list: true
+    fields:
+      - name: id
+        label: Identificador
+        type: string
+      - name: number
+        label: Número
+        type: string
+      - name: title
+        label: Título
+        type: string
+      - name: name
+        label: Nome
+        type: string
+      - name: cover
+        label: Imagem de capa
+        type: image
+      - name: description
+        label: Descrição
+        type: text
+
+  - name: projects
+    label: Projetos
+    type: file
+    path: content/projects.json
+    list: true
+    fields:
+      - name: id
+        label: Identificador
+        type: string
+      - name: title
+        label: Título
+        type: string
+      - name: category
+        label: Categoria
+        type: string
+      - name: cover
+        label: Imagem de capa
+        type: image
+      - name: summary
+        label: Resumo
+        type: text
+      - name: context
+        label: Contexto
+        type: text
+      - name: role
+        label: Minha atuação
+        type: text
+      - name: strategy
+        label: Estratégia
+        type: text
+      - name: results
+        label: Resultados
+        type: text
+      - name: images
+        label: Imagens do projeto
+        type: image
+        list: true
+      - name: published
+        label: Publicar projeto
+        type: boolean
+
+  - name: site
+    label: Informações do site
+    type: file
+    path: content/site.json
+    fields:
+      - name: name
+        label: Nome
+        type: string
+      - name: subtitle
+        label: Subtítulo
+        type: string
+      - name: eyebrow
+        label: Texto de destaque
+        type: string
+      - name: headline
+        label: Apresentação principal
+        type: text
+      - name: intro
+        label: Introdução
+        type: text
+      - name: linkedin
+        label: LinkedIn
+        type: string
+      - name: email
+        label: E-mail
+        type: string
+      - name: about
+        label: Sobre mim
+        type: text
