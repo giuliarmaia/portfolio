@@ -165,3 +165,22 @@ body.modal-open{overflow:hidden}
 .category-card.has-cover.is-active{outline:0;transform:translateY(-6px);box-shadow:7px 7px 0 var(--petrol)}
 .category-card.has-cover:focus-visible{outline:3px solid var(--petrol);outline-offset:3px}
 @media(max-width:900px){.category-card.has-cover .category-title{font-size:clamp(1rem,3.6vw,1.4rem)}}
+
+/* ===== Ampliar imagens ===== */
+.zoomable{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative;border-radius:4px;overflow:hidden}
+.zoomable img{transition:transform .35s ease}
+.zoomable:hover img{transform:scale(1.03)}
+.zoomable::after{content:"⤢";position:absolute;right:10px;bottom:10px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#281818cc;color:var(--offwhite);font-size:1rem;opacity:0;transition:opacity .2s}
+.zoomable:hover::after,.zoomable:focus-visible::after{opacity:1}
+.zoomable:focus-visible{outline:3px solid var(--petrol);outline-offset:3px}
+.lightbox{position:fixed;inset:0;z-index:1100;background:#160d0df2;display:grid;grid-template-columns:72px 1fr 72px;align-items:center;animation:pmfade .2s ease}
+.lightbox[hidden]{display:none}
+.lb-stage{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:56px 0 24px}
+.lb-stage img{max-width:100%;max-height:calc(100vh - 110px);object-fit:contain;border-radius:4px;box-shadow:0 20px 50px #00000080;animation:pmpop .3s ease}
+.lb-count{color:var(--offwhite);font-size:.85rem;letter-spacing:.1em;opacity:.75}
+.lb-close,.lb-nav{border:0;cursor:pointer;color:var(--offwhite);background:#ffffff14;border-radius:50%;display:grid;place-items:center;transition:background .2s}
+.lb-close:hover,.lb-nav:hover{background:var(--petrol)}
+.lb-close{position:absolute;top:16px;right:16px;width:44px;height:44px;font-size:1rem;z-index:2}
+.lb-nav{width:52px;height:52px;font-size:2rem;line-height:1;justify-self:center}
+.lightbox.single .lb-nav{visibility:hidden}
+@media(max-width:640px){.lightbox{grid-template-columns:0 1fr 0}.lb-nav{position:absolute;bottom:20px;width:46px;height:46px}.lb-prev{left:calc(50% - 60px)}.lb-next{left:calc(50% + 14px)}.lb-stage{padding:60px 10px 90px}.lb-stage img{max-height:calc(100vh - 170px)}}
