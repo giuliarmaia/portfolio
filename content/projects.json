@@ -1,0 +1,54 @@
+[
+  {
+    "id": "projeto-exemplo-1",
+    "title": "Nome do projeto",
+    "category": "Redes Sociais",
+    "cover": "",
+    "summary": "Adicione uma breve apresentação deste projeto.",
+    "context": "",
+    "role": "",
+    "strategy": "",
+    "results": "",
+    "images": [],
+    "published": false
+  },
+  {
+    "id": "projeto-exemplo-2",
+    "title": "Identidade de marca exemplo",
+    "category": "Identidade de Marca",
+    "cover": "",
+    "summary": "Adicione uma breve apresentação deste projeto.",
+    "context": "",
+    "role": "",
+    "strategy": "",
+    "results": "",
+    "images": [],
+    "published": false
+  },
+  {
+    "id": "projeto-exemplo-3",
+    "title": "Campanha exemplo",
+    "category": "Campanhas",
+    "cover": "",
+    "summary": "Adicione uma breve apresentação deste projeto.",
+    "context": "",
+    "role": "",
+    "strategy": "",
+    "results": "",
+    "images": [],
+    "published": false
+  },
+  {
+    "id": "projeto-exemplo-4",
+    "title": "Projeto audiovisual exemplo",
+    "category": "Audiovisual",
+    "cover": "",
+    "summary": "Adicione uma breve apresentação deste projeto.",
+    "context": "",
+    "role": "",
+    "strategy": "",
+    "results": "",
+    "images": [],
+    "published": false
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "redes-sociais",
+    "number": "01.",
+    "title": "REDES SOCIAIS",
+    "name": "Redes Sociais",
+    "cover": "",
+    "description": "Conteúdo, planejamento e estratégia para marcas."
+  },
+  {
+    "id": "identidade-de-marca",
+    "number": "02.",
+    "title": "IDENTIDADE DE MARCA",
+    "name": "Identidade de Marca",
+    "cover": "",
+    "description": "Identidade visual, posicionamento e branding."
+  },
+  {
+    "id": "campanhas",
+    "number": "03.",
+    "title": "CAMPANHAS",
+    "name": "Campanhas",
+    "cover": "",
+    "description": "Conceitos criativos e comunicação integrada."
+  },
+  {
+    "id": "audiovisual",
+    "number": "04.",
+    "title": "AUDIOVISUAL",
+    "name": "Audiovisual",
+    "cover": "",
+    "description": "Narrativas, roteiros e produção audiovisual."
+  }
+]
