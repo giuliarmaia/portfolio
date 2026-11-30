@@ -93,7 +93,7 @@ function buildModal(){
  modal.innerHTML='<div class="pm-backdrop" data-close></div><article class="pm-box" role="dialog" aria-modal="true" aria-labelledby="pm-title"><button type="button" class="pm-close" aria-label="Fechar projeto" data-close>✕</button><div class="pm-content"></div></article>';
  document.body.append(modal);modalBox=modal.querySelector(".pm-box");
  modal.addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeProject()});
- addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)closeProject()});
+ addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden&&!(lightbox&&!lightbox.hidden))closeProject()});
 }
 function openProject(p,group){
  if(!modal)buildModal();
@@ -101,11 +101,12 @@ function openProject(p,group){
  const c=modal.querySelector(".pm-content");c.innerHTML="";
  const eyebrow=document.createElement("p");eyebrow.className="eyebrow";eyebrow.textContent=(p.category||"").toUpperCase();
  const h=document.createElement("h3");h.id="pm-title";h.textContent=p.title;c.append(eyebrow,h);
- if(p.cover){const img=document.createElement("img");img.className="pm-hero";img.src=p.cover;img.alt=p.title;c.append(img)}
+ const zoomList=[p.cover,...(p.images||[])].filter((src,i,a)=>src&&a.indexOf(src)===i);
+ if(p.cover){const img=document.createElement("img");img.className="pm-hero";img.src=p.cover;img.alt=p.title;c.append(zoomable(img,zoomList,p.title))}
  if(p.summary){const lead=document.createElement("p");lead.className="pm-lead";lead.textContent=p.summary;c.append(lead)}
  [["Sobre o projeto",p.context],["Minha participação",p.role],["Estratégia e execução",p.strategy],["Resultados",p.results]].forEach(([label,value])=>{if(value){const sub=document.createElement("h4");sub.textContent=label;const para=document.createElement("p");para.textContent=value;c.append(sub,para)}});
  const extra=(p.images||[]).filter(src=>src&&src!==p.cover);
- if(extra.length){const gal=document.createElement("div");gal.className="pm-gallery";extra.forEach(src=>{const img=document.createElement("img");img.src=src;img.alt=p.title;img.loading="lazy";gal.append(img)});c.append(gal)}
+ if(extra.length){const gal=document.createElement("div");gal.className="pm-gallery";extra.forEach(src=>{const img=document.createElement("img");img.src=src;img.alt=p.title;img.loading="lazy";gal.append(zoomable(img,zoomList,p.title))});c.append(gal)}
  const others=(group||[]).filter(x=>x.id!==p.id);
  if(others.length){
   const t=document.createElement("h4");t.className="pm-more-title";t.textContent=`Mais em ${p.category}`;
@@ -120,6 +121,40 @@ function closeProject(){
  modal.hidden=true;document.body.classList.remove("modal-open");
  if(lastFocus&&lastFocus.focus)lastFocus.focus();
 }
+
+
+/* ===== Ampliar imagens dos projetos ===== */
+let lightbox,lbImg,lbCount,lbList=[],lbIndex=0,lbAlt="",lbReturn;
+function zoomable(img,list,alt){
+ const b=document.createElement("button");b.type="button";b.className="zoomable";b.setAttribute("aria-label","Ampliar imagem");
+ b.append(img);b.addEventListener("click",()=>openLightbox(list,list.indexOf(img.getAttribute("src")),alt,b));
+ return b;
+}
+function buildLightbox(){
+ lightbox=document.createElement("div");lightbox.className="lightbox";lightbox.hidden=true;
+ lightbox.setAttribute("role","dialog");lightbox.setAttribute("aria-modal","true");lightbox.setAttribute("aria-label","Imagem ampliada");
+ lightbox.innerHTML='<button type="button" class="lb-close" aria-label="Fechar imagem">✕</button><button type="button" class="lb-nav lb-prev" aria-label="Imagem anterior">‹</button><figure class="lb-stage"><img alt=""><figcaption class="lb-count"></figcaption></figure><button type="button" class="lb-nav lb-next" aria-label="Próxima imagem">›</button>';
+ document.body.append(lightbox);lbImg=lightbox.querySelector("img");lbCount=lightbox.querySelector(".lb-count");
+ lightbox.querySelector(".lb-close").onclick=closeLightbox;
+ lightbox.querySelector(".lb-prev").onclick=()=>stepLightbox(-1);
+ lightbox.querySelector(".lb-next").onclick=()=>stepLightbox(1);
+ lightbox.addEventListener("click",e=>{if(e.target===lightbox||e.target.classList.contains("lb-stage"))closeLightbox()});
+ addEventListener("keydown",e=>{if(lightbox.hidden)return;if(e.key==="Escape")closeLightbox();else if(e.key==="ArrowLeft")stepLightbox(-1);else if(e.key==="ArrowRight")stepLightbox(1)});
+ let x0=null;lightbox.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+ lightbox.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)stepLightbox(dx<0?1:-1);x0=null});
+}
+function openLightbox(list,index,alt,from){
+ if(!lightbox)buildLightbox();
+ lbList=list;lbIndex=Math.max(0,index);lbAlt=alt;lbReturn=from;showLightbox();
+ lightbox.hidden=false;lightbox.querySelector(".lb-close").focus();
+}
+function showLightbox(){
+ lbImg.src=lbList[lbIndex];lbImg.alt=`${lbAlt} (imagem ${lbIndex+1} de ${lbList.length})`;
+ lbCount.textContent=lbList.length>1?`${lbIndex+1} / ${lbList.length}`:"";
+ lightbox.classList.toggle("single",lbList.length<2);
+}
+function stepLightbox(d){if(lbList.length<2)return;lbIndex=(lbIndex+d+lbList.length)%lbList.length;showLightbox()}
+function closeLightbox(){lightbox.hidden=true;if(lbReturn&&lbReturn.focus)lbReturn.focus()}
 
 /* ===== Fora do CLT: pastinhas ===== */
 const FOLDER_COLORS=[["#285D63","#1d4448"],["#B9A58F","#9c8a75"],["#7fbcc3","#5f9ea5"],["#281818","#120a0a"]];
