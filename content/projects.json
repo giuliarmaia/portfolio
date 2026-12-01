@@ -1,22 +1,5 @@
 [
   {
-    "id": "projeto-exemplo-1",
-    "title": "Nome do projeto",
-    "category": [
-      "Redes Sociais"
-    ],
-    "cover": "assets/uploads/redes-sociais.png",
-    "summary": "Adicione uma breve apresentação deste projeto.",
-    "context": "Adicione uma breve apresentação deste projeto.",
-    "role": "Adicione uma breve apresentação deste projeto.",
-    "strategy": "Adicione uma breve apresentação deste projeto.",
-    "results": "Adicione uma breve apresentação deste projeto.",
-    "images": [
-      "assets/uploads/cover_image-1770312394.png"
-    ],
-    "published": true
-  },
-  {
     "id": "projeto-exemplo-2",
     "title": "Agência Echo",
     "category": [
@@ -89,6 +72,24 @@
       "assets/uploads/projetos-1.png",
       "assets/uploads/projetos (1)-1.png",
       "assets/uploads/projetos (2)-1.png"
+    ],
+    "published": true
+  },
+  {
+    "id": "projeto-exemplo-1",
+    "title": "Vai descer? | Curta metragem",
+    "category": [
+      "Audiovisual"
+    ],
+    "summary": "Adicione uma breve apresentação deste projeto.",
+    "context": "Adicione uma breve apresentação deste projeto.",
+    "role": "Adicione uma breve apresentação deste projeto.",
+    "strategy": "Adicione uma breve apresentação deste projeto.",
+    "results": "Adicione uma breve apresentação deste projeto.",
+    "videos": [
+      {
+        "link": "https://youtu.be/9I1yqiEwtA0"
+      }
     ],
     "published": true
   }
