@@ -81,14 +81,18 @@
     "category": [
       "Audiovisual"
     ],
-    "summary": "Adicione uma breve apresentação deste projeto.",
-    "context": "Adicione uma breve apresentação deste projeto.",
-    "role": "Adicione uma breve apresentação deste projeto.",
-    "strategy": "Adicione uma breve apresentação deste projeto.",
-    "results": "Adicione uma breve apresentação deste projeto.",
+    "cover": "assets/uploads/Captura de tela 2026-12-01 123139.png",
+    "summary": "Curta-metragem universitário que explora como a fé, quando levada ao extremo, pode influenciar percepções, comportamentos e distorcer a visão de mundo.",
+    "context": "Produção audiovisual da Sete Produções que aborda os impactos da fé sobre o indivíduo, explorando os limites entre crença, influência e percepção.",
+    "role": "Atuação na assistência de direção, produção, fotografia e direção de arte, contribuindo para a organização da filmagem e construção visual do curta.",
+    "strategy": "Participação no planejamento da produção, organização das filmagens, suporte à direção e desenvolvimento da direção de arte, conectando a proposta narrativa à construção visual e operacional do projeto.",
+    "results": "Realização de um curta-metragem que integra narrativa, estética e produção audiovisual, explorando um tema complexo por meio da linguagem cinematográfica.",
+    "images": [
+      "assets/uploads/Captura de tela 2026-12-01 124245.png"
+    ],
     "videos": [
       {
-        "link": "https://youtu.be/9I1yqiEwtA0"
+        "link": "https://drive.google.com/file/d/1kyWuinMYrZ1dEd5Trd1dFq54XWi_cAx4/view?usp=drive_link"
       }
     ],
     "published": true
